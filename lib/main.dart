@@ -1,6 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_soloud/flutter_soloud.dart';
 
-void main() {
+void main() async {
+  await SoLoud.instance.init();
+  //final sound = await SoLoud.instance.loadFile("");
+  //final handle = SoLoud.instance.play(sound);
   runApp(const MyApp());
 }
 
