@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_soloud/flutter_soloud.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 void main() async {
   await SoLoud.instance.init();
@@ -15,9 +16,31 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
+      title: 'Tactis - Fides in sono.',
       theme: ThemeData(
-        colorScheme: .fromSeed(seedColor: const Color.fromARGB(255, 58, 183, 173)),
+        colorScheme: .fromSeed(seedColor: const Color.fromARGB(255, 131, 197, 39), brightness: Brightness.dark),
+
+        textTheme: TextTheme(
+          displayLarge: const TextStyle(
+            fontSize: 72,
+            fontWeight: FontWeight.bold,
+          ),
+          // ···
+          titleLarge: GoogleFonts.robotoSlab(
+            fontSize: 30,
+            fontWeight: FontWeight.bold,
+          ),
+          bodyMedium: GoogleFonts.merriweather(fontSize: 24),
+          displaySmall: GoogleFonts.pacifico(fontSize: 24),
+        ),
+        textButtonTheme: TextButtonThemeData(
+          style: TextButton.styleFrom(
+            textStyle: GoogleFonts.robotoSlab(
+              fontSize: 24,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ),
       ),
       home: const MyHomePage(title: 'Idk, some fuckass music app'),
     );
@@ -69,7 +92,7 @@ class _MyHomePageState extends State<MyHomePage> {
         // TRY THIS: Try changing the color here to a specific color (to
         // Colors.amber, perhaps?) and trigger a hot reload to see the AppBar
         // change color while the other colors stay the same.
-        backgroundColor: Colors.amber,
+        backgroundColor: Theme.of(context).colorScheme.shadow,
         // Here we take the value from the MyHomePage object that was created by
         // the App.build method, and use it to set our appbar title.
         title: Text(widget.title),
