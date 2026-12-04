@@ -1,9 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_soloud/flutter_soloud.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'home.dart';
 import 'onboarding.dart';
+import 'settings.dart';
+
+bool hasPath = false;
 
 void main() async {
+  hasPath = await hasMusicFolder();
   await SoLoud.instance.init();
   //final sound = await SoLoud.instance.loadFile("");
   //final handle = SoLoud.instance.play(sound);
@@ -43,7 +48,7 @@ class MyApp extends StatelessWidget {
           ),
         ),
       ),
-      home: const OnboardingPage(),
+      home: hasPath ? const HomePage() : const OnboardingPage(),
     );
   }
 }
