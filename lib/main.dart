@@ -5,9 +5,13 @@ import 'home.dart';
 import 'onboarding.dart';
 import 'settings.dart';
 
+import 'package:shared_preferences/shared_preferences.dart';
+
 bool hasPath = false;
 
 void main() async {
+  final prefs = SharedPreferencesAsync();
+  await prefs.clear();
   hasPath = await hasMusicFolder();
   await SoLoud.instance.init();
   //final sound = await SoLoud.instance.loadFile("");
