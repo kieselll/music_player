@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_soloud/flutter_soloud.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'onboarding.dart';
 
 void main() async {
   await SoLoud.instance.init();
@@ -42,7 +43,7 @@ class MyApp extends StatelessWidget {
           ),
         ),
       ),
-      home: const MyHomePage(title: 'Idk, some fuckass music app'),
+      home: const OnboardingPage(),
     );
   }
 }
